@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        {{ message }}
+        <p>
+            {{ myFunc() }}
+        </p>
+        <img :src="img" v-bind:alt="alt">
+        <a :href="mylink">sini ke gugel</a>
+        <p v-text="message"></p>
+        <p v-html="myhtml">go to google</p>
+    </div>
+</body>
+<script>
+    const App = {
+        data() {
+            return {
+                myhtml: '<strong>This is my html</strong>',
+                mylink: 'https://google.com',
+                img: 'http://1.bp.blogspot.com/-EdP9dGHEs30/U8TdaCUlG-I/AAAAAAAAAs8/60LYOVa-U-k/s1600/Gambar+Pemandangan+Alam+Terindah+Di+Dunia+2014.jpg',
+                alt:'image',
+                message: 'helloworld',
+                isItTrue: true,
+                myArr: [ 'my', 'skill', 'dev', 'imut']
+            }
+        },
+        methods: {
+            myFunc(){
+                const randomArr = this.myArr[Math.floor(Math.random() * this.myArr.length)]
+
+                if (this.isItTrue) {
+                    return this.myArr[3]
+                }
+                return randomArr
+            }
+        }
+    }
+    Vue.createApp(App).mount('#app')
+</script>
+</html>
